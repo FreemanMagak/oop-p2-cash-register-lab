@@ -75,10 +75,8 @@ Cash Register
   * Add an object to the previous transactions with the item, price and quantity.
 * apply_discount()
   * Apply discount as percentage off from total
-  * Remove the last item of previous_transaction from array
-    * Ensure price reflects correctly
-    * Ensure items reflects correctly
-  * If no transactions in array print “There is no discount to apply.”
+  * Keep the transaction history and items unchanged
+  * If no transactions or no discount are available, print “There is no discount to apply.”
 * void_last_transaction()
   * Remove the last item of previous_transaction from the array.
     * Ensure the price reflects correctly.

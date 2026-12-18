@@ -116,4 +116,37 @@ class TestCashRegister:
       self.cash_register.void_last_transaction() 
       assert(self.cash_register.total == 0.0)
       self.reset_register_totals()
-      
+
+    def test_previous_transactions_and_void(self):
+        register = CashRegister()
+        register.add_item("apple", 0.99, 2)
+        register.add_item("pear", 1.50)
+
+        assert register.previous_transactions == [
+            {"item": "apple", "price": 0.99, "quantity": 2},
+            {"item": "pear", "price": 1.50, "quantity": 1},
+        ]
+        register.void_last_transaction()
+        assert register.total == 1.98
+        assert register.items == ["apple", "apple"]
+        assert register.previous_transactions == [
+            {"item": "apple", "price": 0.99, "quantity": 2}
+        ]
+
+    def test_discount_validation(self, capsys):
+        register = CashRegister()
+        register.discount = 101
+
+        assert register.discount == 0
+        assert capsys.readouterr().out == "Not valid discount\n"
+
+    def test_apply_discount_preserves_transactions(self):
+        register = CashRegister(20)
+        register.add_item("book", 10, 2)
+        register.apply_discount()
+
+        assert register.total == 16
+        assert register.items == ["book", "book"]
+        assert register.previous_transactions == [
+            {"item": "book", "price": 10, "quantity": 2}
+        ]
